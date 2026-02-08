@@ -32,7 +32,14 @@ npm install
 
 ## Configuration & Global Setup
 
-Global test configuration is defined in `playwright.config.ts` and the global setup script in `utils/global-cofig.ts`. The setup script authenticates to the Todo App API and saves a `storageState.json` file to enable authenticated browser contexts in tests. Modify the credentials or endpoints in `utils/global-cofig.ts` as needed.
+Global test configuration is defined in `playwright.config.ts`, which loads environment variables from a `.env` file, and the global setup script in `utils/global-config.ts` uses those variables to authenticate to the Todo App API and save a `storageState.json` file for authenticated browser contexts in tests.
+
+Before running tests, create a `.env` file in the project root with the following variables:
+
+```bash
+EMAIL=your_email@example.com
+PASSWORD=your_password
+```
 
 ## Running Tests
 
@@ -52,7 +59,7 @@ npx playwright test
 ├── playwright.config.ts
 ├── README.md
 ├── utils/
-│   └── global-cofig.ts
+│   └── global-config.ts
 ├── tests-examples/
 │   └── demo-todo-app.spec.ts
 └── tests/
