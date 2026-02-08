@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { LOGIN_PAGE_URL, STORAGE_STATE_PATH } from '../utils/constants';
 
 test.describe("todo application", () => {
   test.use({
-    storageState: "storageState.json",
+    storageState: STORAGE_STATE_PATH,
   });
 
   test.beforeEach("open the website and login", async ({ page }) => {
-    await page.goto("https://todo.qacart.com/login");
+    await page.goto(LOGIN_PAGE_URL);
   });
 
   test("adding item and checkin if checked item or not", async ({ page }) => {

@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { LOGIN_PAGE_URL, HOME_PAGE_URL, DEFAULT_TIMEOUT } from '../utils/constants';
 const { EMAIL, PASSWORD } = process.env;
 
 test.describe("loging", () => {
   test.beforeEach("open the website", async ({ page }) => {
-    await page.goto("https://todo.qacart.com/login");
+    await page.goto(LOGIN_PAGE_URL);
   });
 
   test("should have the correct title", async ({ page }) => {
@@ -13,7 +14,7 @@ test.describe("loging", () => {
 
   test("should have the correct URL", async ({ page }) => {
     const url = page.url();
-    await expect(page).toHaveURL("https://todo.qacart.com/");
+    await expect(page).toHaveURL(HOME_PAGE_URL);
   });
 
   test("should have the correct header", async ({ page }) => {
@@ -45,7 +46,7 @@ test.describe("loging", () => {
     const loginButton = page.locator('button:has-text("Login")');
     await loginButton.waitFor({
       state: "visible",
-      timeout: 90000,
+      timeout: DEFAULT_TIMEOUT,
     });
     await loginButton.click();
     await expect(page).toHaveTitle("QAcart Todo App - Todos page");
