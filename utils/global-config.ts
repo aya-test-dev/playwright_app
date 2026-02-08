@@ -1,4 +1,5 @@
 import { request} from "@playwright/test";
+const { EMAIL, PASSWORD } = process.env;
 
 async function globalSetup() {
 
@@ -7,8 +8,8 @@ async function globalSetup() {
 
     // await page.goto("https://todo.qacart.com/login");
 
-    // await page.locator('[data-testid="email"]').fill("ayaali20@gmail.com");
-    // await page.locator('[type="password"]').fill("Aya123ali@");
+    // await page.locator('[data-testid="email"]').fill(EMAIL!);
+    // await page.locator('[type="password"]').fill(PASSWORD!);
     // const loginButton =  page.locator('button:has-text("Login")');
     // await loginButton.click();
 
@@ -20,10 +21,13 @@ async function globalSetup() {
     // })
 
     const requestContext = await request.newContext();
+    if (!EMAIL || !PASSWORD) {
+        throw new Error("Missing EMAIL or PASSWORD environment variables");
+    }
     await requestContext.post("https://todo.qacart.com/api/v1/users/login",{
         data:{
-            email: "ayaali20@gmail.com",
-            password: "Aya123ali@"
+            email: EMAIL!,
+            password: PASSWORD!
         }
     })
 
