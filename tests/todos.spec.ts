@@ -23,6 +23,7 @@ test.describe("todo application", ()=>{
         await page.locator('[data-testid="complete-task"]').nth(0).click();
 
         const item = page.locator('[data-testid="todo-item"]').nth(0);
+        await expect(item).toHaveText("playwright course");
         await expect(item).toHaveCSS("background-color","rgb(33, 76, 97)");
 
     })
