@@ -27,6 +27,22 @@ test.describe("todo application", ()=>{
 
     })
 
+    test("should allow me to edit an item", async ({ page }) => {
+        // add a new todo to edit
+        await page.locator('[data-testid="add"]').click();
+        await page.locator('[data-testid="new-todo"]').fill("playwright course");
+        await page.locator('[data-testid="submit-newTask"]').click();
+
+        const todoItems = page.locator('[data-testid="todo-item"]');
+        const firstTodo = todoItems.nth(0);
+        await firstTodo.dblclick();
+        await expect(firstTodo.getByRole('textbox', { name: 'Edit' })).toHaveValue("playwright course");
+        await firstTodo.getByRole('textbox', { name: 'Edit' }).fill('playwright workshop');
+        await firstTodo.getByRole('textbox', { name: 'Edit' }).press('Enter');
+
+        await expect(todoItems).toHaveText(['playwright workshop']);
+    });
+
     test("checking welcome message is displayed or not", async ({page}) =>{
 
         await page.pause();
