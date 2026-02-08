@@ -1,12 +1,13 @@
 import {test,expect} from '@playwright/test'
+const { EMAIL, PASSWORD } = process.env;
 
 test("should be able to login using api", async ({request}) =>{
 
     const apiReq = await request.post("https://todo.qacart.com/api/v1/users/login",
         {data:
             {
-                email: "ayaali20@gmail.com",
-                password: "Aya123ali@"
+                email: EMAIL!,
+                password: PASSWORD!
             }
         }
     )

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { TIMEOUT } from 'dns';
 import { text } from 'stream/consumers';
+const { EMAIL, PASSWORD } = process.env;
 
 test.describe("loging", () =>
 {
@@ -37,32 +38,32 @@ test.describe("loging", () =>
     test("fill the email by using ID", async ({page}) => {
 
         const emailField =  page.locator("#email");
-        await emailField.fill("ayaali@gmail.com");
-        await expect(emailField).toHaveValue("ayaali@gmail.com");
+        await emailField.fill(EMAIL!);
+        await expect(emailField).toHaveValue(EMAIL!);
 
     })
 
     test("fill the password by using css", async ({page}) => {
 
         const passwordfield =  page.locator('[type="password"]');
-        await passwordfield.fill("12345");
+        await passwordfield.fill(PASSWORD!);
         // await page.pause();
-        await expect(passwordfield).toHaveValue("12345");
+        await expect(passwordfield).toHaveValue(PASSWORD!);
     })
 
     
     test("fill the password by using xpath", async ({page}) => {
 
         const passwordfield =  page.locator('//input[@name="password"]');
-        await passwordfield.fill("12345");
+        await passwordfield.fill(PASSWORD!);
         // await page.pause();
-        await expect(passwordfield).toHaveValue("12345");
+        await expect(passwordfield).toHaveValue(PASSWORD!);
     })
 
     test("click on login button", async ({page}) => {
 
-        await page.locator("#email").fill("ayaali20@gmail.com");
-        await page.locator('[type="password"]').fill("Aya123ali@");
+        await page.locator("#email").fill(EMAIL!);
+        await page.locator('[type="password"]').fill(PASSWORD!);
         const loginButton =  page.locator('button:has-text("Login")');
         await loginButton.waitFor({
             state:"visible",
